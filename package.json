@@ -1,0 +1,89 @@
+{
+  "name": "sanity-plugin-video-manager",
+  "version": "1.0.0",
+  "description": "Video library for Sanity Studio: upload, manage and pick videos stored on S3 or Cloudflare R2",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "sanity-studio",
+    "video",
+    "s3",
+    "r2",
+    "cloudflare-r2",
+    "video-library"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MathisHumbert/sanity-plugin-video-manager.git"
+  },
+  "homepage": "https://github.com/MathisHumbert/sanity-plugin-video-manager#readme",
+  "bugs": {
+    "url": "https://github.com/MathisHumbert/sanity-plugin-video-manager/issues"
+  },
+  "author": "Mathis Humbert",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "source": "./src/server/index.ts",
+      "default": "./dist/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "pkg build --strict --clean --check",
+    "dev": "pkg watch --strict",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --passWithNoTests",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.16",
+    "aws4fetch": "^1.0.20",
+    "mediabunny": "^1.66.6"
+  },
+  "devDependencies": {
+    "@sanity/browserslist-config": "^1.0.5",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@types/react": "^19.3.3",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19.2.2",
+    "sanity": "^6.9.2 || ^7.0.0-0",
+    "styled-components": "^6"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "npm": ">=11"
+  },
+  "module": "./dist/index.js",
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./server": "./dist/server.js",
+      "./package.json": "./package.json"
+    }
+  },
+  "browserslist": "extends @sanity/browserslist-config"
+}
